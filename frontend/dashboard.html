@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LifeCoach AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col">
+  <header class="flex justify-between items-center p-6 border-b border-white/10">
+    <div>
+      <h1 class="text-2xl font-bold text-emerald-400">LifeCoach AI</h1>
+      <p class="text-sm text-slate-400">Clarity. Growth. Direction.</p>
+    </div>
+    <div class="flex items-center gap-4">
+      <span id="user-email" class="text-sm text-slate-400"></span>
+      <button id="logout-button" class="px-4 py-2 bg-slate-700 hover:bg-slate-600 rounded-lg text-sm font-medium transition-colors">
+        Logout
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1 flex">
+    <!-- Sidebar -->
+    <aside class="w-80 bg-slate-800 border-r border-white/10 flex flex-col">
+      <div class="p-4 border-b border-white/10">
+        <button id="new-conversation-button" class="w-full bg-emerald-500 hover:bg-emerald-600 px-4 py-3 rounded-xl font-semibold transition-colors flex items-center justify-center gap-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+          </svg>
+          New Conversation
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto">
+        <div id="conversations-list" class="p-2">
+          <!-- Conversations will be loaded here -->
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <section class="flex-1 flex flex-col">
+      <div id="chat-area" class="flex-1 flex flex-col">
+        <!-- Chat messages will be loaded here -->
+        <div class="flex-1 overflow-y-auto p-6" id="chat-container">
+          <!-- Messages will be appended here -->
+        </div>
+
+        <div class="p-4 border-t border-white/10">
+          <div class="flex gap-2 max-w-4xl">
+            <input
+              id="message-input"
+              type="text"
+              class="flex-1 bg-black/40 text-white rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500 placeholder-slate-400"
+              placeholder="Share what's on your mind..."
+            >
+            <button
+              id="send-button"
+              class="bg-emerald-500 hover:bg-emerald-600 px-6 py-3 rounded-xl font-semibold transition-colors"
+            >
+              Send
+            </button>
+          </div>
+          <div id="loading" class="hidden mt-3 text-center text-slate-400">
+            <div class="inline-block animate-pulse">AI is reflecting...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty state -->
+      <div id="empty-state" class="flex-1 flex items-center justify-center hidden">
+        <div class="text-center max-w-md">
+          <div class="text-6xl mb-4">🧠</div>
+          <h3 class="text-xl font-semibold mb-2">Welcome to LifeCoach AI</h3>
+          <p class="text-slate-400 mb-6">Start a new conversation or select an existing one from the sidebar.</p>
+          <button id="start-conversation-button" class="bg-emerald-500 hover:bg-emerald-600 px-6 py-3 rounded-xl font-semibold transition-colors">
+            Start Your First Conversation
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modals/Dialogs -->
+  <div id="new-conversation-modal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+    <div class="bg-slate-800 rounded-2xl p-6 max-w-md w-full mx-4">
+      <h3 class="text-xl font-semibold mb-4">New Conversation</h3>
+      <input
+        id="conversation-title-input"
+        type="text"
+        class="w-full bg-black/40 text-white rounded-xl px-4 py-3 mb-4 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+        placeholder="Conversation title..."
+      >
+      <div class="flex gap-3">
+        <button id="cancel-new-conversation" class="flex-1 px-4 py-2 bg-slate-700 hover:bg-slate-600 rounded-lg transition-colors">
+          Cancel
+        </button>
+        <button id="create-conversation" class="flex-1 px-4 py-2 bg-emerald-500 hover:bg-emerald-600 rounded-lg font-semibold transition-colors">
+          Create
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
